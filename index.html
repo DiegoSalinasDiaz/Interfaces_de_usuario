@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NumeraLogic — Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card: #ffffff;
+      --gray-bg: #f8fafc;
+      --shadow: 0 4px 14px rgba(0,0,0,0.08);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--gray-bg);
+      color: var(--text);
+    }
+
+    /* HEADER */
+    header {
+      background: white;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a.active {
+      background: #e2e8f0;
+    }
+
+    nav a:hover {
+      background: #e2e8f0;
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .top-card {
+      background: url('https://img.freepik.com/foto-gratis/fondo-gotas-agua_23-2148098971.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center/cover;
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.85);
+      z-index: 1;
+    }
+
+    .top-left, .top-right {
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-left h2 {
+      margin-bottom: 0.3rem;
+    }
+
+    .top-left p {
+      color: var(--muted);
+      max-width: 550px;
+      line-height: 1.4;
+    }
+
+    .top-left button {
+      margin-top: 1rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .top-left button:hover {
+      background: #1d4ed8;
+    }
+
+    .top-right {
+      text-align: right;
+    }
+
+    .top-right h3 {
+      margin-bottom: 0.2rem;
+    }
+
+    .top-right p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 3fr 1.2fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .course-image {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+
+    .card h4 {
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #1d4ed8; }
+
+    /* SIDEBAR */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .progress-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.25rem;
+    }
+
+    .progress-card h3 {
+      margin: 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      margin: 0.5rem 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 70%;
+      height: 100%;
+      background: #000;
+    }
+
+    .xp-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .stat {
+      flex: 1;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    .stat-icon {
+      font-size: 1.5rem;
+    }
+
+    .stat h4 {
+      margin: 0.4rem 0 0.2rem;
+      font-size: 1.2rem;
+    }
+
+    .stat p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="Logo">
+      <h2>NumeraLogic</h2>
+    </div>
+    <nav>
+      <a href="#" class="active">🏠 Inicio</a>
+      <a href="#">🏆 Logros</a>
+    </nav>
+    <div class="right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1827/1827272.png" width="22" alt="Notificaciones">
+      <img src="perfil.jpg" class="avatar" alt="Usuario">
+    </div>
+  </header>
+
+  <main>
+    <section class="top-card">
+      <div class="top-left">
+        <h2>¡Bienvenido de vuelta Diego!</h2>
+        <p>¡Continúa con tu racha! Hoy tienes 3 nuevos ejercicios y 1 retroalimentación de tu profesor(a) esperándote.</p>
+        <button>Áreas disponibles</button>
+      </div>
+      <div class="top-right">
+        <h3>85% Completado</h3>
+        <p>10 Esta semana</p>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="courses">
+        <div class="card">
+          <img src="progra.png" alt="Programación Estructurada" class="course-image">
+          <h4>Programación Estructurada</h4>
+          <button class="btn">Ir al curso</button>
+        </div>
+        <div class="card">
+          <img src="calculo.png" alt="Introducción al cálculo" class="course-image">
+          <h4>Introducción al cálculo</h4>
+          <button class="btn">Ir al curso</button>
+        </div>
+        <div class="card">
+          <img src="sistemas.png" alt="Sistemas digitales" class="course-image">
+          <h4>Sistemas digitales</h4>
+          <button class="btn">Ir al curso</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="progress-card">
+          <h3>Nivel 12</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">Desarrollador en Ascenso</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600;">
+            <span>XP Total</span>
+            <span>2,450</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+          <div class="xp-text">850 / 1,200 XP</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-icon">🔥</div>
+            <h4>7</h4>
+            <p>Días de racha</p>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">🏅</div>
+            <h4>24</h4>
+            <p>Victorias</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
