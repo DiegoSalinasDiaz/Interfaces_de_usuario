@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NumeraLogic - Áreas disponibles</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f9fc;
+    }
+
+    /* ---- Navbar ---- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 35px;
+      width: 35px;
+    }
+
+    .logo h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      color: #1b264f;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a:hover {
+      color: #0056ff;
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-section img {
+      height: 35px;
+      width: 35px;
+      border-radius: 50%;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      background-color: #f4f7fb;
+      background-image: url('https://img.freepik.com/foto-gratis/fondo-gotas-agua_23-2148098971.jpg?semt=ais_hybrid&w=740&q=80'); /* fondo ilustrado de ejemplo */
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding: 40px 20px;
+      text-align: left;
+    }
+
+    .hero h2 {
+      font-size: 26px;
+      color: #1b264f;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #444;
+      max-width: 700px;
+    }
+
+    /* ---- Cards ---- */
+    .areas {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 50px 0;
+    }
+
+    .card {
+      width: 250px;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 15px;
+    }
+
+    .card button {
+      background-color: #0026ff;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background-color: #001acc;
+    }
+
+    .azul { background-color: #2b7bbd; }
+    .rojo { background-color: #f26161; }
+    .naranja { background-color: #ff812e; }
+
+    /* NOTIFICATIONS */
+    .notifications-container {
+      position: relative;
+    }
+
+    .notifications-icon {
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s;
+    }
+
+    .notifications-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .notifications-panel {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 320px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      padding: 0;
+      margin-top: 10px;
+      z-index: 100;
+      display: none;
+      overflow: hidden;
+    }
+
+    .notifications-panel.active {
+      display: block;
+    }
+
+    .notifications-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .notifications-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .mark-read {
+      background: none;
+      border: none;
+      color: #2563eb;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .mark-read:hover {
+      text-decoration: underline;
+    }
+
+    .notifications-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .notification-item {
+      padding: 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .notification-item:hover {
+      background: #f8fafc;
+    }
+
+    .notification-item.unread {
+      background: #f0f9ff;
+    }
+
+    .notification-item.unread:hover {
+      background: #e0f2fe;
+    }
+
+    .notification-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .notification-icon.achievement {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .notification-icon.course {
+      background: #dbeafe;
+      color: #2563eb;
+    }
+
+    .notification-icon.system {
+      background: #f3e8ff;
+      color: #7c3aed;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+
+    .notification-message {
+      color: #64748b;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .notification-time {
+      color: #64748b;
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .notification-dot {
+      width: 8px;
+      height: 8px;
+      background: #2563eb;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+
+    .notifications-footer {
+      padding: 0.75rem;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .view-all {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .view-all:hover {
+      text-decoration: underline;
+    }
+
+    .notifications-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      z-index: 99;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="Logo">
+      <h1>NumeraLogic</h1>
+    </div>
+
+    <nav>
+      <a href="index.html"><span>🏠</span>Inicio</a>
+      <a href="logros.html"><span>🏆</span>Logros</a>
+    </nav>
+
+    <div class="user-section">
+      <div class="notifications-container">
+        <div class="notifications-icon">
+          <span style="font-size: 22px;">🔔</span>
+          <div class="notification-badge">3</div>
+        </div>
+        <div class="notifications-panel">
+          <div class="notifications-header">
+            <h3>Notificaciones</h3>
+            <button class="mark-read">Marcar todas como leídas</button>
+          </div>
+          <div class="notifications-list">
+            <div class="notification-item unread">
+              <div class="notification-icon achievement">🏆</div>
+              <div class="notification-content">
+                <div class="notification-title">¡Nuevo logro desbloqueado!</div>
+                <div class="notification-message">Has completado 10 ejercicios de cálculo.</div>
+                <div class="notification-time">Hace 2 horas</div>
+              </div>
+              <div class="notification-dot"></div>
+            </div>
+            <div class="notification-item unread">
+              <div class="notification-icon course">📚</div>
+              <div class="notification-content">
+                <div class="notification-title">Nuevo contenido disponible</div>
+                <div class="notification-message">Se ha añadido un nuevo módulo a Programación Estructurada.</div>
+                <div class="notification-time">Hace 1 día</div>
+              </div>
+              <div class="notification-dot"></div>
+            </div>
+            <div class="notification-item">
+              <div class="notification-icon system">🔔</div>
+              <div class="notification-content">
+                <div class="notification-title">Recordatorio de estudio</div>
+                <div class="notification-message">No olvides practicar hoy para mantener tu racha.</div>
+                <div class="notification-time">Hace 3 días</div>
+              </div>
+            </div>
+            <div class="notification-item">
+              <div class="notification-icon achievement">⭐</div>
+              <div class="notification-content">
+                <div class="notification-title">Has subido de nivel</div>
+                <div class="notification-message">Felicidades, ahora eres Nivel 12.</div>
+                <div class="notification-time">Hace 5 días</div>
+              </div>
+            </div>
+          </div>
+          <div class="notifications-footer">
+            <a href="#" class="view-all">Ver todas las notificaciones</a>
+          </div>
+        </div>
+      </div>
+      <img src="perfil.jpg" alt="Usuario">
+    </div>
+  </header>
+
+  <div class="notifications-overlay"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>⚙️ Áreas disponibles</h2>
+    <p>Elige un área para filtrar el catálogo y mostrar los cursos relevantes para tu ruta de aprendizaje</p>
+  </section>
+
+  <!-- Cards -->
+  <section class="areas">
+    <div class="card azul">
+      <img src="https://png.pngtree.com/png-vector/20250408/ourmid/pngtree-global-education-logo-with-graduation-cap-and-book-png-image_15929049.png" alt="Formación inicial">
+      <h3>Formación inicial</h3>
+      <button>Comenzar aprendizaje</button>
+    </div>
+
+    <div class="card rojo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3459/3459274.png" alt="Matemáticas aplicadas">
+      <h3>Matemáticas aplicadas</h3>
+      <button>Comenzar aprendizaje</button>
+    </div>
+
+    <div class="card naranja">
+      <img src="https://cdn-icons-png.flaticon.com/512/8379/8379454.png" alt="Ingeniería en computación">
+      <h3>Ingeniería en computación</h3>
+      <button>Comenzar aprendizaje</button>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const notificationsIcon = document.querySelector('.notifications-icon');
+      const notificationsPanel = document.querySelector('.notifications-panel');
+      const notificationsOverlay = document.querySelector('.notifications-overlay');
+      const markReadButton = document.querySelector('.mark-read');
+      const notificationItems = document.querySelectorAll('.notification-item');
+      const notificationBadge = document.querySelector('.notification-badge');
+      
+      // Mostrar/ocultar panel de notificaciones
+      notificationsIcon.addEventListener('click', function(e) {
+        e.stopPropagation();
+        notificationsPanel.classList.toggle('active');
+        notificationsOverlay.style.display = notificationsPanel.classList.contains('active') ? 'block' : 'none';
+      });
+      
+      // Cerrar panel al hacer clic fuera
+      notificationsOverlay.addEventListener('click', function() {
+        notificationsPanel.classList.remove('active');
+        notificationsOverlay.style.display = 'none';
+      });
+      
+      // Marcar todas como leídas
+      markReadButton.addEventListener('click', function() {
+        notificationItems.forEach(item => {
+          item.classList.remove('unread');
+          const dot = item.querySelector('.notification-dot');
+          if (dot) dot.remove();
+        });
+        
+        // Actualizar contador de notificaciones
+        notificationBadge.textContent = '0';
+        notificationBadge.style.display = 'none';
+      });
+      
+      // Marcar notificación individual como leída
+      notificationItems.forEach(item => {
+        item.addEventListener('click', function() {
+          if (this.classList.contains('unread')) {
+            this.classList.remove('unread');
+            const dot = this.querySelector('.notification-dot');
+            if (dot) dot.remove();
+            
+            // Actualizar contador
+            const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+            notificationBadge.textContent = unreadCount;
+            if (unreadCount === 0) {
+              notificationBadge.style.display = 'none';
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
